@@ -1,52 +1,117 @@
-<p align="center"><img src="docs/images/banner.png" alt="FLUX - Transform Files. Simplify Work." width="100%"></p>
+<p align="center">
+  <img src="docs/images/banner.png" alt="FLUX: Seret. Lepas. Selesai." width="100%">
+</p>
 
-# FLUX
+<p align="center">
+  <b>Konverter file yang dipakai dengan cara menyeret.</b><br>
+  Tahan <kbd>Ctrl</kbd>, seret file, lalu lepas di format pada donut yang terbuka di kursor.
+</p>
 
-**FLUX** adalah aplikasi desktop untuk mengonversi, mengompres, menggabung, dan memisah file langsung di komputer sendiri. Dikembangkan oleh **Dv Project** dari [Filee](https://github.com/KnifeLemon/Filee) karya KnifeLemon, dengan nama, logo, dan tampilan baru.
+<p align="center">
+  <a href="#tentang-proyek-ini"><b>Tentang</b></a> ·
+  <a href="#cara-kerjanya"><b>Cara kerja</b></a> ·
+  <a href="#fitur"><b>Fitur</b></a> ·
+  <a href="#format"><b>Format</b></a> ·
+  <a href="#instal"><b>Instal</b></a> ·
+  <a href="#pengembangan"><b>Pengembangan</b></a> ·
+  <a href="#lisensi"><b>Lisensi</b></a>
+</p>
 
-> Status: **dalam pengembangan**. Belum semua format dan platform diuji. Simpan salinan file penting sebelum memprosesnya.
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-1F5A49" alt="Windows 10 | 11">
+  <img src="https://img.shields.io/badge/.NET-10-2D806A" alt=".NET 10">
+  <img src="https://img.shields.io/badge/status-pengembangan-8A5B08" alt="Dalam pengembangan">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/lisensi-MIT-2F312F" alt="Lisensi MIT"></a>
+</p>
 
-## Tampilan
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <b>Langsung di kursor</b><br>
+      Tidak perlu membuka jendela app. Format muncul di tempat kamu bekerja, sesuai file yang diseret.
+    </td>
+    <td width="33%" valign="top">
+      <b>Banyak jenis file</b><br>
+      Gambar, PDF, Word, Excel, PowerPoint, HWP, audio, video, arsip, e-book, dan lainnya.
+    </td>
+    <td width="33%" valign="top">
+      <b>Tetap di komputermu</b><br>
+      File tidak diunggah. Hasilnya disimpan di komputer, file asli tetap ada.
+    </td>
+  </tr>
+</table>
 
-> Gambar di bawah **dibuat ulang dari kode tampilan**, bukan screenshot. Tampilan asli bisa sedikit berbeda.
+## Tentang proyek ini
 
-![Halaman Beranda](docs/images/app.png)
+Saya mengambil kode [Filee](https://github.com/KnifeLemon/Filee), konverter file open source karya KnifeLemon, lalu mengubahnya menjadi **FLUX** versi saya (**Dv Project**).
 
-### Donut
+Yang saya ubah:
 
-Tahan tombol pintasan, seret file dari File Explorer, lalu lepas di format tujuan.
+- Nama, logo, dan identitas menjadi FLUX
+- Tampilan baru: navigasi samping, efek kaca, serta tema terang dan gelap
+- Halaman Konversi, Kompres, Alat PDF, dan Riwayat
+- Cara baru untuk PDF ke Word
+- Beberapa fitur yang tidak saya perlukan dihapus, antara lain folder pantau, command line, galeri preset, tanda tangan PDF, dan menu klik kanan
 
-<p align="center"><img src="docs/images/donut.png" alt="Donut pilihan format" width="60%"></p>
+FLUX bukan rilis resmi Filee. Mesin konversinya sebagian besar berasal dari Filee.
 
-### Progres
+## Cara kerjanya
 
-![Progres konversi](docs/images/progress.png)
+<p align="center"><img src="docs/images/donut.png" alt="Donut pilihan format" width="520"></p>
+
+1. Pilih file di File Explorer.
+2. Tahan <kbd>Ctrl</kbd> lalu seret file.
+3. Lepas di format yang diinginkan pada donut.
+4. Tunggu progres selesai. Kalau prosesnya lama, FLUX memberi notifikasi.
+
+<p align="center"><img src="docs/images/progress.png" alt="Progres konversi" width="100%"></p>
 
 ## Fitur
 
-- **Convert**: dokumen, PDF, gambar, audio, video, arsip, dan format lain
-- **Compress**: memperkecil ukuran file
-- **PDF Tools**: gabung dan pisah PDF
-- **History**: riwayat konversi beserta ukuran dan durasi
-- **Donut**, preset, dan pintasan yang bisa diatur
-- Tema terang dan gelap
+<p align="center"><img src="docs/images/app.png" alt="Halaman Beranda FLUX" width="100%"></p>
 
-Sebagian format membutuhkan engine tambahan. FFmpeg dan Pandoc diunduh saat pertama dijalankan, jadi perlu internet. Engine lain dipasang dari halaman **Engines**.
+| Fitur | Keterangan |
+| --- | --- |
+| **Donut Toolbar** | Aksi favorit dalam menu bundar, bisa diatur sendiri |
+| **Konversi** | Ubah format satu atau banyak file sekaligus |
+| **Kompres** | Perkecil ukuran: Ringan, Seimbang, atau Kuat |
+| **Alat PDF** | Gabung dan pisah PDF |
+| **Preset** | Simpan pengaturan konversi yang sering dipakai |
+| **Riwayat** | Buka hasil konversi atau foldernya |
+| **Tema** | Terang, gelap, atau mengikuti sistem |
 
-**PDF ke Word:** memakai Microsoft Word jika terpasang. Jika tidak, tiap halaman disimpan sebagai gambar (tampilan terjaga, teks tidak bisa diedit).
+> Gambar di halaman ini adalah ilustrasi yang dibuat dari desain FLUX, bukan screenshot.
 
-## Build
+## Format
 
-Kebutuhan: Windows 11, [.NET 10 SDK](https://dotnet.microsoft.com/download), dan PowerShell 7.
+| Jenis | Contoh |
+| --- | --- |
+| **Gambar** | JPG, PNG, WEBP, HEIC, AVIF, TIFF, GIF, SVG |
+| **Dokumen** | PDF, DOCX, XLSX, PPTX, HWP, HWPX, TXT, Markdown, HTML |
+| **Audio** | MP3, WAV, FLAC, AAC, OGG, M4A |
+| **Video** | MP4, MKV, MOV, AVI, WEBM |
+| **Arsip** | ZIP, 7Z, RAR, TAR |
+
+Sebagian format membutuhkan engine tambahan. FFmpeg dan Pandoc diunduh saat pertama dijalankan (perlu internet); engine lain dipasang dari halaman **Engine**.
+
+**PDF ke Word** memakai Microsoft Word jika terpasang. Jika tidak, tiap halaman disimpan sebagai gambar: tampilan terjaga, tetapi teks tidak bisa diedit.
+
+## Instal
+
+Untuk membuat installer sendiri di Windows, siapkan [.NET 10 SDK](https://dotnet.microsoft.com/download) dan PowerShell 7, lalu jalankan:
 
 ```bat
 BUILD-INSTALLER.bat
 ```
 
-Hasilnya ada di folder `Releases`. Paket Linux dan macOS belum diuji. Catatan teknis: [BUILD-FLUX.md](BUILD-FLUX.md).
+Hasilnya ada di folder `Releases`. Paket Linux dan macOS belum diuji.
 
-## Kredit dan lisensi
+> FLUX masih dikembangkan. Belum semua format diuji, jadi simpan salinan file penting sebelum memprosesnya.
 
-FLUX adalah turunan dari [Filee](https://github.com/KnifeLemon/Filee), Copyright (c) 2026 Myeonggu Kim (KnifeLemon) and Filee contributors, lisensi MIT. FLUX bukan rilis resmi Filee.
+## Pengembangan
 
-Lihat [LICENSE](LICENSE) dan [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Ditulis dengan C#, .NET 10, dan Avalonia. Kode ada di folder `src`, tes di `tests`. Catatan teknis: [BUILD-FLUX.md](BUILD-FLUX.md).
+
+## Lisensi
+
+Lisensi MIT. Kode asal: [Filee](https://github.com/KnifeLemon/Filee), Copyright (c) 2026 Myeonggu Kim (KnifeLemon) and Filee contributors. Lihat [LICENSE](LICENSE) dan [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
