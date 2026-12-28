@@ -1,0 +1,130 @@
+<UserControl xmlns:ui="using:Flux.App.Controls"
+        xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Flux.App.ViewModels"
+             xmlns:p="using:Flux.App.ViewModels.Pages"
+             x:Class="Flux.App.Views.Pages.OperationPage"
+             x:DataType="p:OperationPageViewModel"
+             x:Name="Root">
+  <StackPanel Spacing="16">
+    <Grid ColumnDefinitions="*,Auto,8,Auto">
+      <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Content="{DynamicResource flux.add_files}" Click="OnAddFiles" MinHeight="36" />
+      <Button Grid.Column="3" Content="{DynamicResource flux.clear}" Command="{Binding ClearCommand}" MinHeight="36" />
+    </Grid>
+
+    <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding IsPdfTools}" x:DataType="p:OperationPageViewModel">
+      <RadioButton x:Name="MergeChoice" GroupName="pdf" Content="{DynamicResource flux.merge}" IsChecked="True" IsCheckedChanged="OnPdfMode" />
+      <RadioButton x:Name="SplitChoice" GroupName="pdf" Content="{DynamicResource flux.split}" IsCheckedChanged="OnPdfMode" />
+    </StackPanel>
+
+    <Border x:Name="DropZone" Classes="card"
+            CornerRadius="16" Padding="24" DragDrop.AllowDrop="True" IsVisible="{Binding IsEmpty}">
+      <TextBlock Text="{DynamicResource flux.drop}" HorizontalAlignment="Center" />
+    </Border>
+
+    <ItemsControl ItemsSource="{Binding Files}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="p:OperationFile">
+          <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource SubtleBorderBrush}"
+                  BorderThickness="0,0,0,1" Padding="12,8">
+            <Grid ColumnDefinitions="56,*,Auto,Auto,Auto,Auto">
+              <TextBlock Text="{Binding Badge}" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Classes="caption" Text="{Binding Info}" />
+              </StackPanel>
+              <ComboBox Grid.Column="2" MinWidth="120" Margin="8,0" ItemsSource="{Binding Targets}" SelectedItem="{Binding Target}"
+                        IsVisible="{Binding #Root.((p:OperationPageViewModel)DataContext).ShowTargets}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="p:TargetChoice"><TextBlock Text="{Binding Label}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <Button Grid.Column="3" Content="↑" ToolTip.Tip="{DynamicResource flux.move_up}" AutomationProperties.Name="{DynamicResource flux.move_up}"
+                      IsVisible="{Binding #Root.((p:OperationPageViewModel)DataContext).IsPdfTools}"
+                      Command="{Binding #Root.((p:OperationPageViewModel)DataContext).MoveUpCommand}" CommandParameter="{Binding}" />
+              <Button Grid.Column="4" Content="↓" Margin="4,0" ToolTip.Tip="{DynamicResource flux.move_down}" AutomationProperties.Name="{DynamicResource flux.move_down}"
+                      IsVisible="{Binding #Root.((p:OperationPageViewModel)DataContext).IsPdfTools}"
+                      Command="{Binding #Root.((p:OperationPageViewModel)DataContext).MoveDownCommand}" CommandParameter="{Binding}" />
+              <Button Grid.Column="5" Content="✕" ToolTip.Tip="{DynamicResource flux.remove}" AutomationProperties.Name="{DynamicResource flux.remove}"
+                      Command="{Binding #Root.((p:OperationPageViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <TextBlock Text="{Binding Message}" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap"
+               IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+    <Panel>
+      <ui:LiquidGlass CornerRadius="20" />
+      <StackPanel Margin="20" Spacing="12">
+        <StackPanel Spacing="4" IsVisible="{Binding ShowBatch}">
+          <TextBlock Text="{DynamicResource flux.batch_format}" />
+          <ComboBox MinWidth="160" ItemsSource="{Binding BatchTargets}" SelectedItem="{Binding BatchTarget}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="p:TargetChoice"><TextBlock Text="{Binding Label}" /></DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+        <!-- Only the Compress page has levels: the view model is named so the binding compiles. -->
+        <ContentControl Content="{Binding}" IsVisible="{Binding ShowQuality}" HorizontalContentAlignment="Stretch">
+          <ContentControl.DataTemplates>
+            <DataTemplate DataType="p:CompressPageViewModel">
+              <StackPanel Spacing="8">
+                <TextBlock Text="{DynamicResource flux.level.title}" FontWeight="SemiBold" />
+                <ListBox Classes="levels" ItemsSource="{Binding Levels}" SelectedItem="{Binding Level}">
+                  <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate>
+                  </ListBox.ItemsPanel>
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="p:QualityLevel">
+                      <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
+                        <TextBlock Classes="caption" Text="{Binding Hint}" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </StackPanel>
+            </DataTemplate>
+            <DataTemplate DataType="p:OperationPageViewModel"><Panel /></DataTemplate>
+          </ContentControl.DataTemplates>
+        </ContentControl>
+        <StackPanel Spacing="4" IsVisible="{Binding ShowOutputName}">
+          <TextBlock Text="{DynamicResource flux.output_name}" />
+          <TextBox Text="{Binding OutputName}" />
+        </StackPanel>
+        <StackPanel Spacing="4" IsVisible="{Binding ShowRange}">
+          <TextBlock Text="{DynamicResource flux.range}" />
+          <TextBox Text="{Binding PageRange}" PlaceholderText="1-3, 5" />
+        </StackPanel>
+        <Grid ColumnDefinitions="*,8,Auto">
+          <TextBox IsReadOnly="True" Text="{Binding OutputFolder}" PlaceholderText="{DynamicResource flux.default_folder}" />
+          <Button Grid.Column="2" Content="{DynamicResource flux.choose_folder}" Click="OnChooseFolder" />
+        </Grid>
+        <Button Classes="accent" Content="{Binding ActionText}" Command="{Binding RunCommand}" IsEnabled="{Binding !IsEmpty}"
+                HorizontalAlignment="Right" MinHeight="40" MinWidth="160" HorizontalContentAlignment="Center" />
+      </StackPanel>
+    </Panel>
+
+    <ItemsControl ItemsSource="{Binding Jobs}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:JobViewModel">
+          <StackPanel Margin="0,0,0,12" Spacing="4">
+            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+            <TextBlock Classes="caption" Text="{Binding Status}" TextWrapping="Wrap" />
+            <ProgressBar Maximum="100" Value="{Binding Progress}" IsVisible="{Binding IsRunning}" />
+            <TextBlock Text="{Binding ErrorDetails}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" IsVisible="{Binding HasErrors}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{DynamicResource flux.cancel}" IsVisible="{Binding IsRunning}"
+                      Command="{Binding #Root.((p:OperationPageViewModel)DataContext).CancelCommand}" CommandParameter="{Binding}" />
+              <Button Content="{DynamicResource flux.retry}" IsVisible="{Binding CanRetry}" Command="{Binding RetryCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

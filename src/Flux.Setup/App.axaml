@@ -1,0 +1,27 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Flux.Setup.App"
+             Name="FLUX Setup"
+             RequestedThemeVariant="Default">
+  <!-- Light or dark follows Windows (RequestedThemeVariant="Default"), like Flux's "System" theme. -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Flux.Setup/Views/StateViews.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Flux.Setup/Styles/Soft.axaml" />
+    <StyleInclude Source="avares://Flux.Setup/Styles/Setup.axaml" />
+    <!-- No coloured (blue) selection anywhere; number boxes show none at all. -->
+    <Style Selector="TextBox">
+      <Setter Property="SelectionBrush" Value="#55808080" />
+      <Setter Property="SelectionForegroundBrush" Value="{DynamicResource TextControlForeground}" />
+    </Style>
+    <Style Selector="NumericUpDown /template/ TextBox">
+      <Setter Property="SelectionBrush" Value="Transparent" />
+    </Style>
+  </Application.Styles>
+</Application>

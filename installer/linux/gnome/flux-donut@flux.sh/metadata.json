@@ -1,0 +1,15 @@
+{
+  "uuid": "flux-donut@example.invalid",
+  "name": "Flux donut at the cursor",
+  "description": "Enables Flux drag gestures on GNOME Wayland without input-device permissions, and places its conversion menu at the pointer.",
+  "version": 3,
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ]
+}

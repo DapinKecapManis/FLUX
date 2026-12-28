@@ -1,0 +1,2 @@
+/* Finder's right-click menu: the title of Flux's service (NSServices in Info.plist). */
+"Convert with Flux" = "用 Flux 转换";

@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Flux.Core/Flux.Core.csproj" />
+    <Project Path="src/Flux.Engines/Flux.Engines.csproj" />
+    <Project Path="src/Flux.Platform.Windows/Flux.Platform.Windows.csproj" />
+    <Project Path="src/Flux.Platform.Linux/Flux.Platform.Linux.csproj" />
+    <Project Path="src/Flux.Platform.MacOS/Flux.Platform.MacOS.csproj" />
+    <Project Path="src/Flux.App/Flux.App.csproj" />
+    <Project Path="src/Flux.Setup/Flux.Setup.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Flux.Core.Tests/Flux.Core.Tests.csproj" />
+    <Project Path="tests/Flux.Engines.Tests/Flux.Engines.Tests.csproj" />
+    <Project Path="tests/Flux.App.Tests/Flux.App.Tests.csproj" />
+    <Project Path="tests/Flux.Platform.Tests/Flux.Platform.Tests.csproj" />
+    <Project Path="tests/Flux.Setup.Tests/Flux.Setup.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path=".editorconfig" />
+  </Folder>
+</Solution>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Flux.Platform.Linux</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Flux.Core\Flux.Core.csproj" />
+    <InternalsVisibleTo Include="Flux.Platform.Tests" />
+  </ItemGroup>
+</Project>

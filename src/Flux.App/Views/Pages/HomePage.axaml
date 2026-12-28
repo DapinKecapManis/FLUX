@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:Flux.App.ViewModels.Pages"
+             x:Class="Flux.App.Views.Pages.HomePage"
+             x:DataType="p:HomePageViewModel"
+             x:Name="Root">
+  <StackPanel Spacing="18">
+    <Grid ColumnDefinitions="*,Auto,8,Auto">
+      <StackPanel Spacing="6">
+        <TextBlock Text="{DynamicResource nav.home}" FontSize="24" FontWeight="SemiBold" />
+        <TextBlock Classes="caption" Text="{DynamicResource flux.home_hint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <Button Grid.Column="1" MinHeight="36" Content="{DynamicResource flux.add_files}" Click="OnAddFiles" VerticalAlignment="Center" />
+      <Button Grid.Column="3" x:Name="DonutButton" Classes="accent" MinHeight="36" Content="{DynamicResource flux.open_donut}"
+              Click="OnOpenDonut" IsEnabled="{Binding HasFiles}" VerticalAlignment="Center" />
+    </Grid>
+
+    <Button Click="OnAddFiles" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="2" CornerRadius="16" Padding="24,28">
+      <StackPanel Spacing="8" HorizontalAlignment="Center">
+        <Border Width="48" Height="48" CornerRadius="24" Background="{DynamicResource AccentFaintBrush}" HorizontalAlignment="Center">
+          <PathIcon Width="20" Height="20" Data="{StaticResource Icon.Upload}" Foreground="{DynamicResource AccentBrush}" />
+        </Border>
+        <TextBlock Text="{DynamicResource flux.drop_title}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" />
+        <TextBlock Classes="caption" Text="{DynamicResource flux.drop_hint}" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="440" />
+      </StackPanel>
+    </Button>
+
+    <Grid ColumnDefinitions="Auto,8,Auto,*,Auto" IsVisible="{Binding HasFiles}">
+      <TextBlock Text="{DynamicResource flux.collected}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+      <TextBlock Grid.Column="2" Classes="caption" Text="{Binding CountText}" FontFamily="Consolas" VerticalAlignment="Center" />
+      <Button Grid.Column="4" Content="{DynamicResource flux.clear}" Command="{Binding ClearCommand}" />
+    </Grid>
+    <Border Classes="card" Padding="0" CornerRadius="14" IsVisible="{Binding HasFiles}">
+      <ItemsControl ItemsSource="{Binding Files}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="p:HomeFile">
+            <Grid ColumnDefinitions="56,*,Auto" Margin="16,10">
+              <Border Background="{DynamicResource AccentFaintBrush}" CornerRadius="6" Padding="6,3" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Badge}" FontFamily="Consolas" FontWeight="SemiBold" FontSize="11" />
+              </Border>
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Classes="caption" Text="{Binding Info}" />
+              </StackPanel>
+              <Button Grid.Column="2" Content="✕" Width="36" Height="36" ToolTip.Tip="{DynamicResource flux.remove}"
+                      AutomationProperties.Name="{DynamicResource flux.remove}"
+                      Command="{Binding #Root.((p:HomePageViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Border>
+
+    <ItemsControl ItemsSource="{Binding Actions}" IsVisible="{Binding HasFiles}">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4" ColumnSpacing="12" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="p:HomeAction">
+          <Button Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                  IsEnabled="{Binding Enabled}" Tag="{Binding Key}" Click="OnAction">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="caption" Text="{Binding Count}" FontFamily="Consolas" HorizontalAlignment="Right" />
+              <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" />
+              <TextBlock Classes="caption" Text="{Binding Hint}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Button>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <Grid ColumnDefinitions="*,260">
+      <TextBlock Text="{DynamicResource flux.recent}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+      <TextBox Grid.Column="1" Text="{Binding Activity.Filter}" PlaceholderText="{DynamicResource flux.filter}" />
+    </Grid>
+    <Border Classes="card" Padding="0" CornerRadius="14">
+      <ItemsControl ItemsSource="{Binding Activity.Rows}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="p:HistoryRow">
+            <Grid ColumnDefinitions="*,Auto,Auto" Margin="16,10">
+              <StackPanel>
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Classes="caption" Text="{Binding Details}" TextWrapping="Wrap" />
+              </StackPanel>
+              <Button Grid.Column="1" Content="{DynamicResource flux.open}" IsVisible="{Binding HasOutput}"
+                      Command="{Binding #Root.((p:HomePageViewModel)DataContext).Activity.OpenCommand}" CommandParameter="{Binding}" />
+              <Button Grid.Column="2" Margin="6,0,0,0" Content="{DynamicResource flux.open_folder}" IsVisible="{Binding HasOutput}"
+                      Command="{Binding #Root.((p:HomePageViewModel)DataContext).Activity.RevealCommand}" CommandParameter="{Binding}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Border>
+    <Button Content="{DynamicResource flux.nav.history}" Tag="history" Click="OnAction" HorizontalAlignment="Right" />
+  </StackPanel>
+</UserControl>

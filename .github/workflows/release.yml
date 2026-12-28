@@ -1,0 +1,42 @@
+name: Buat installer FLUX
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - run: ./build/build-installer.ps1 -Portable
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with: { name: FLUX-Windows, path: Releases, if-no-files-found: error }
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - run: ./build/build-portable.ps1 -Runtime linux-x64
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with: { name: FLUX-Linux, path: Releases, if-no-files-found: error }
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, runtime: osx-arm64 }
+          - { os: macos-15-intel, runtime: osx-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - run: python3 -m pip install --break-system-packages -r installer/macos/dmg/requirements.txt
+      - run: ./build/build-portable.ps1 -Runtime ${{ matrix.runtime }}
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with: { name: "FLUX-macOS-${{ matrix.runtime }}", path: Releases, if-no-files-found: error }

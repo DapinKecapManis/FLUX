@@ -1,0 +1,199 @@
+<!-- Styles for Flux's own controls, kept out of Soft.axaml, which the installer shares. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:Flux.App.Controls">
+
+  <!-- The crop overlay's rings read clockwise in Arabic too, like the donut (their labels are shaped right to left). -->
+  <Style Selector="c|AspectDial, c|AspectGlyph, c|CropSummaryRing">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+  </Style>
+
+  <!-- The small progress rings on the Theme page, in the donut's colours. -->
+  <Style Selector="c|ProgressRingPreview">
+    <Setter Property="PlateBrush" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="PlateBorderBrush" Value="{DynamicResource SubtleBorderBrush}" />
+    <Setter Property="AccentBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="SecondaryForeground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+
+  <!-- Every ScrollViewer eases a mouse-wheel notch instead of jumping (SmoothScroll.cs). It stands aside when "Reduce
+       animations" is on, and for anything but whole wheel notches on every system: touchpads and smooth wheels send
+       small steps (and their inertia), which already scroll smoothly. -->
+  <Style Selector="ScrollViewer">
+    <Setter Property="c:SmoothScroll.IsEnabled" Value="True" />
+    <Setter Property="c:ScrollFade.IsEnabled" Value="True" />
+  </Style>
+
+  <!-- ───────── Donut control colours ───────── -->
+  <Style Selector="c|DonutMenu">
+    <Setter Property="SliceBrush" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="SliceBorderBrush" Value="{DynamicResource SubtleBorderBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadius}" />
+    <Setter Property="CenterBrush" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="AccentBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="OnAccentBrush" Value="{DynamicResource OnAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="SecondaryForeground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="DangerBrush" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="SuccessBrush" Value="{DynamicResource SuccessBrush}" />
+  </Style>
+
+  <!-- ───────── Theme switch icons ───────── -->
+  <Styles.Resources>
+    <StreamGeometry x:Key="Icon.Sun">M12,7A5,5 0 1,1 11.99,7Z M11,1H13V5H11Z M11,19H13V23H11Z M1,11H5V13H1Z M19,11H23V13H19Z M4.2,5.6L5.6,4.2L8.4,7L7,8.4Z M15.6,17L17,15.6L19.8,18.4L18.4,19.8Z M18.4,4.2L19.8,5.6L17,8.4L15.6,7Z M7,15.6L8.4,17L5.6,19.8L4.2,18.4Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Moon">M12,3A9,9 0 1,0 21,12C19.8,13.5 18,14.5 16,14.5A6.5,6.5 0 0,1 9.500,8C9.500,6 10.500,4.200 12,3Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Monitor">F0 M3,3H21A2,2 0 0,1 23,5V16A2,2 0 0,1 21,18H14V20H17V22H7V20H10V18H3A2,2 0 0,1 1,16V5A2,2 0 0,1 3,3Z M3,5H21V16H3Z</StreamGeometry>
+    <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="Transparent" />
+    <SolidColorBrush x:Key="RepeatButtonBackgroundDisabled" Color="Transparent" />
+    <SolidColorBrush x:Key="RepeatButtonBorderBrushDisabled" Color="Transparent" />
+  </Styles.Resources>
+
+  <!-- ───────── Scrollbars stay out of sight; wheel, touchpad and keyboard still scroll ───────── -->
+  <Style Selector="ScrollBar">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="ComboBox /template/ ScrollViewer">
+    <Setter Property="AllowAutoHide" Value="True" />
+  </Style>
+  <Style Selector="ListBox.soft ListBoxItem">
+    <Setter Property="Margin" Value="0,1" />
+  </Style>
+
+  <!-- ───────── One size for controls ───────── -->
+  <Style Selector="ComboBox, TextBox, NumericUpDown">
+    <Setter Property="MinHeight" Value="36" />
+  </Style>
+  <Style Selector="Button:not(.icon):not(.navlink)">
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.themeswitch">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Margin" Value="2,0" />
+  </Style>
+
+  <!-- ───────── Hover: an accent tint and edge that fades in, instead of a white veil ───────── -->
+  <Style Selector="Button /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button:not(.accent):not(.danger):pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, ComboBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+  </Style>
+
+  <!-- ───────── Number boxes are one box, also when switched off ───────── -->
+  <Style Selector="NumericUpDown /template/ TextBox#PART_TextBox /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="NumericUpDown /template/ TextBox#PART_TextBox">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <!-- ───────── Page tabs ───────── -->
+  <Style Selector="ListBox.tabs">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem">
+    <Setter Property="Padding" Value="16,8" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusSmall}" />
+  </Style>
+
+  <!-- Choice tiles (compression level) -->
+  <Style Selector="ListBox.levels">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="ListBox.levels ListBoxItem">
+    <Setter Property="Padding" Value="12" />
+    <Setter Property="Margin" Value="0,0,8,0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusSmall}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SubtleBorderBrush}" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+  <Style Selector="ListBox.levels ListBoxItem:selected">
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <!-- ───────── Number boxes: the stock box and chevrons, type or click; no inner boxes ───────── -->
+  <Style Selector="ButtonSpinner /template/ RepeatButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <!-- Switched off: the same shape, only the text is dimmer. No veil over it. -->
+  <Style Selector="NumericUpDown:disabled, ButtonSpinner:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SubtleBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+
+  <!-- ───────── Dropdown lists: a glass sheet set just below the box ───────── -->
+  <Style Selector="ComboBox /template/ Border#PopupBorder">
+    <Setter Property="Margin" Value="0,6,0,8" />
+    <Setter Property="Padding" Value="6" />
+  </Style>
+  <Style Selector="ComboBoxItem">
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="Margin" Value="0,2" />
+  </Style>
+  <Style Selector="ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource AccentStrongBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="BorderThickness" Value="3,0,0,0" />
+  </Style>
+
+  <!-- ───────── Glass on every card, not only the navigation ───────── -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource GlassBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- Every card is lit glass that follows the pointer (GlassRim.cs); no brush fade, or the light would lag. -->
+  <Style Selector="Border.card, Border#DropZone">
+    <Setter Property="c:GlassRim.IsEnabled" Value="True" />
+    <Setter Property="Transitions" Value="{x:Null}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+  </Style>
+
+  <!-- A number box that is off keeps its plain shape: only the digits and arrows dim, nothing is filled in. -->
+  <Style Selector="NumericUpDown:disabled, Window.material-you NumericUpDown:disabled">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="ButtonSpinner, ButtonSpinner:disabled">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ButtonSpinner /template/ RepeatButton /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="ButtonSpinner /template/ RepeatButton:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+  </Style>
+</Styles>

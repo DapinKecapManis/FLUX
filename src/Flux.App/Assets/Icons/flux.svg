@@ -1,0 +1,103 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Studio Ambient Shadow -->
+    <filter id="glassDropShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0B221B" flood-opacity="0.24"/>
+    </filter>
+
+    <!-- Soft Internal Caustic Blur -->
+    <filter id="causticBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <!-- Overlap Ambient Occlusion -->
+    <filter id="foldAO" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+
+    <!-- Back Glass Ribbon: Deep Translucent Emerald-Teal Optical Glass -->
+    <linearGradient id="backRibbonGrad" x1="100" y1="390" x2="405" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#174D3F" stop-opacity="0.88"/>
+      <stop offset="38%" stop-color="#2D806A" stop-opacity="0.78"/>
+      <stop offset="74%" stop-color="#6FC9B0" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#DCF9EF" stop-opacity="0.86"/>
+    </linearGradient>
+
+    <!-- Front Glass Ribbon: Luminous Liquid Glass (Ice Mint -> Acid Lime -> Aqua) -->
+    <linearGradient id="frontRibbonGrad" x1="92" y1="112" x2="420" y2="406" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4FFFA" stop-opacity="0.94"/>
+      <stop offset="28%" stop-color="#A6EBD6" stop-opacity="0.80"/>
+      <stop offset="62%" stop-color="#C5E86C" stop-opacity="0.74"/>
+      <stop offset="86%" stop-color="#78B9A5" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#8FA9D6" stop-opacity="0.76"/>
+    </linearGradient>
+
+    <!-- Inner Glass Core Refraction -->
+    <radialGradient id="coreRefraction" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(262 252) rotate(35) scale(135 105)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.68"/>
+      <stop offset="48%" stop-color="#C5E86C" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#266958" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Specular Top-Left Rim Light -->
+    <linearGradient id="rimHighlight" x1="72" y1="72" x2="440" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="32%" stop-color="#D9FFF2" stop-opacity="0.62"/>
+      <stop offset="68%" stop-color="#8FA9D6" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <!-- Secondary Specular Sheen on Front Crest -->
+    <linearGradient id="specularSheen" x1="120" y1="90" x2="310" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.86"/>
+      <stop offset="55%" stop-color="#E4FFF6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Bottom-Right Caustic Bounce -->
+    <linearGradient id="bottomCaustic" x1="400" y1="410" x2="230" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#D8F39A" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Soft Filament Fade -->
+    <linearGradient id="filamentGrad" x1="116" y1="138" x2="400" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#glassDropShadow)">
+    <!-- Back Sculptural Glass Loop (Continuous Rounded Mobius Capsule Sweep) -->
+    <path d="M126 404C82 372 72 304 98 242C124 180 184 148 244 166C298 182 342 224 388 222C424 220 446 184 432 142C416 94 358 68 302 86C242 106 206 168 188 232C172 288 184 348 192 384C198 412 162 430 126 404Z"
+          fill="url(#backRibbonGrad)" stroke="url(#rimHighlight)" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Internal Caustic Glow inside Back Loop -->
+    <path d="M138 386C108 356 102 304 120 256C136 212 178 190 222 198C182 224 152 282 138 386Z"
+          fill="url(#bottomCaustic)" filter="url(#causticBlur)" opacity="0.6"/>
+
+    <!-- Soft Ambient Occlusion where Front Glass Ribbon crosses Back Ribbon -->
+    <ellipse cx="256" cy="256" rx="70" ry="42" transform="rotate(-32 256 256)" fill="#0B241D" opacity="0.20" filter="url(#foldAO)"/>
+
+    <!-- Front Sculptural Glass Loop (Continuous Upper-Left to Lower-Right Mobius Fold) -->
+    <path d="M104 128C136 82 206 72 260 112C312 150 326 224 364 278C394 320 434 344 416 392C398 440 328 454 274 418C214 378 202 296 166 238C134 186 80 164 104 128Z"
+          fill="url(#frontRibbonGrad)" stroke="url(#rimHighlight)" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Optical Thickness Core Refraction -->
+    <ellipse cx="262" cy="252" rx="116" ry="84" transform="rotate(35 262 252)" fill="url(#coreRefraction)"/>
+
+    <!-- Crisp Specular Glass Rim Highlight on Upper-Left Fold -->
+    <path d="M120 132C146 98 198 92 242 124C282 154 298 208 324 252C282 214 254 168 206 142C174 124 142 124 120 132Z"
+          fill="url(#specularSheen)" filter="url(#causticBlur)"/>
+
+    <!-- Lower-Right Caustic Edge Highlight -->
+    <path d="M398 380C382 414 334 426 290 398C254 374 238 334 224 296C252 332 284 364 328 380C356 390 380 388 398 380Z"
+          fill="url(#bottomCaustic)"/>
+
+    <!-- Precision Inner Specular Filament -->
+    <path d="M116 140C144 100 204 94 250 128C294 160 310 226 346 278C374 318 408 340 398 378"
+          stroke="url(#filamentGrad)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

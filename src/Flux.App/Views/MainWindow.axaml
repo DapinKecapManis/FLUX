@@ -1,0 +1,94 @@
+<!-- Main window = settings: navigation on the left, current page on the right. Closing hides to the tray. -->
+<Window xmlns:ui="using:Flux.App.Controls"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Flux.App.ViewModels"
+        xmlns:views="using:Flux.App.Views"
+        x:Class="Flux.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="FLUX"
+        Icon="avares://FLUX/Assets/Icons/flux.ico"
+        Width="1080" Height="760" MinWidth="820" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+  <Grid ColumnDefinitions="Auto,*">
+    <!-- Coloured light behind everything; the glass cards and navigation let it through. -->
+    <ui:GlassBackdrop Grid.ColumnSpan="2" />
+    <!-- Navigation: full width with titles, or collapsed to an icon rail (tooltips instead of text). The width animates. -->
+    <Border Classes="navpane" Width="{Binding NavWidth}" ClipToBounds="True" Margin="12,12,0,12" CornerRadius="20"
+            BoxShadow="{DynamicResource CardShadow}">
+      <Panel>
+      <ui:LiquidGlass CornerRadius="20" />
+      <DockPanel Margin="{Binding NavPadding}">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,24" Spacing="12">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+            <ui:LogoMark Width="44" Height="44" Margin="2,0" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" IsVisible="{Binding !IsNavCollapsed}">
+              <TextBlock Text="FLUX" FontSize="18" FontWeight="Bold" />
+              <TextBlock Classes="caption" FontSize="11" Text="{DynamicResource app.tagline}" TextWrapping="Wrap" />
+            </StackPanel>
+            <Button Classes="icon" Grid.Column="2" VerticalAlignment="Top" IsVisible="{Binding !IsNavCollapsed}" Command="{Binding ToggleNavCommand}" AutomationProperties.Name="{Binding NavToggleTip}">
+              <PathIcon Width="16" Height="16" Data="{StaticResource Icon.Sidebar}" />
+            </Button>
+          </Grid>
+          <Button Classes="icon" HorizontalAlignment="Center" IsVisible="{Binding IsNavCollapsed}" Command="{Binding ToggleNavCommand}" AutomationProperties.Name="{Binding NavToggleTip}">
+              <PathIcon Width="16" Height="16" Data="{StaticResource Icon.Sidebar}" />
+            </Button>
+        </StackPanel>
+        <!-- Bottom: the running version, and a download button when a newer release is out. -->
+        <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="4,12,4,0">
+          <TextBlock Classes="caption" Margin="8,0,0,0" Text="Dv Project" IsVisible="{Binding !IsNavCollapsed}" />
+          <UniformGrid Columns="3" IsVisible="{Binding !IsNavCollapsed}">
+            <Button Classes="themeswitch" Command="{Binding SetThemeCommand}" CommandParameter="Light" AutomationProperties.Name="{DynamicResource flux.theme.light}">
+              <PathIcon Width="16" Height="16" Data="{StaticResource Icon.Sun}" />
+            </Button>
+            <Button Classes="themeswitch" Command="{Binding SetThemeCommand}" CommandParameter="Dark" AutomationProperties.Name="{DynamicResource flux.theme.dark}">
+              <PathIcon Width="16" Height="16" Data="{StaticResource Icon.Moon}" />
+            </Button>
+            <Button Classes="themeswitch" Command="{Binding SetThemeCommand}" CommandParameter="System" AutomationProperties.Name="{DynamicResource flux.theme.system}">
+              <PathIcon Width="16" Height="16" Data="{StaticResource Icon.Monitor}" />
+            </Button>
+          </UniformGrid>
+          <TextBlock x:Name="VersionLabel" Classes="caption" Margin="8,0,0,0" Text="{Binding VersionText}" IsVisible="{Binding !IsNavCollapsed}" />
+        </StackPanel>
+        <ListBox Classes="nav" ItemsSource="{Binding Items}" SelectedItem="{Binding NavSelection}">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem" x:DataType="vm:NavItem">
+              <Setter Property="IsVisible" Value="{Binding IsListed}" />
+            </Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:NavItem">
+              <!-- Fills the whole row, so the tooltip (collapsed only) shows anywhere on it -->
+              <Border Background="Transparent" Padding="13,9" ToolTip.Tip="{Binding Tip}" ToolTip.Placement="Right"
+                      AutomationProperties.Name="{Binding Title}">
+                <StackPanel Classes="navitem" Orientation="Horizontal" Spacing="12">
+                  <PathIcon Classes="navicon" Width="18" Height="18" Data="{Binding Icon}" />
+                  <TextBlock Text="{Binding Title}" VerticalAlignment="Center" IsVisible="{Binding ShowTitle}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+      </Panel>
+    </Border>
+
+    <!-- Page, with the tabs of the pages that share its navigation entry -->
+    <Grid Grid.Column="1" RowDefinitions="Auto,*">
+      <ListBox Classes="tabs" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedItem}" IsVisible="{Binding HasTabs}"
+               Margin="32,20,32,0" HorizontalAlignment="Left">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4" /></ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:NavItem"><TextBlock Text="{Binding TabTitle}" /></DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <ScrollViewer Grid.Row="1" x:Name="PageScroller" VerticalScrollBarVisibility="{Binding PageScroll}">
+        <ContentControl x:Name="PageHost" Classes="page" Content="{Binding CurrentPage}" Margin="32,20,32,32" MaxWidth="980" HorizontalAlignment="Stretch" />
+      </ScrollViewer>
+    </Grid>
+    <!-- Export… / Import… ask what to include on a card over the whole window (see LibraryPartsCard). -->
+    <views:LibraryPartsCard x:Name="PartsCard" Grid.ColumnSpan="2" />
+  </Grid>
+</Window>

@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:Flux.App.ViewModels.Pages"
+             x:Class="Flux.App.Views.Pages.HistoryPage"
+             x:DataType="p:HistoryPageViewModel"
+             x:Name="Root">
+  <StackPanel Spacing="16">
+    <TextBlock Text="{DynamicResource flux.nav.history}" FontSize="24" FontWeight="SemiBold" />
+    <Grid ColumnDefinitions="*,8,Auto">
+      <TextBox Text="{Binding Filter}" PlaceholderText="{DynamicResource flux.filter}" />
+      <Button Grid.Column="2" Command="{Binding ClearCommand}">
+        <Panel>
+          <TextBlock Text="{DynamicResource flux.clear}" IsVisible="{Binding !ConfirmingClear}" />
+          <TextBlock Text="{DynamicResource flux.confirm}" IsVisible="{Binding ConfirmingClear}" />
+        </Panel>
+      </Button>
+    </Grid>
+    <ItemsControl ItemsSource="{Binding Rows}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="p:HistoryRow">
+          <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+              <StackPanel>
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Classes="caption" Text="{Binding Details}" TextWrapping="Wrap" />
+              </StackPanel>
+              <Button Grid.Column="1" Content="{DynamicResource flux.open}" IsVisible="{Binding HasOutput}"
+                      Command="{Binding #Root.((p:HistoryPageViewModel)DataContext).OpenCommand}" CommandParameter="{Binding}" />
+              <Button Grid.Column="2" Margin="4,0" Content="{DynamicResource flux.open_folder}" IsVisible="{Binding HasOutput}"
+                      Command="{Binding #Root.((p:HistoryPageViewModel)DataContext).RevealCommand}" CommandParameter="{Binding}" />
+              <Button Grid.Column="3" Content="✕" ToolTip.Tip="{DynamicResource flux.remove}" AutomationProperties.Name="{DynamicResource flux.remove}"
+                      Command="{Binding #Root.((p:HistoryPageViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>
